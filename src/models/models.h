@@ -805,6 +805,39 @@ struct llama_model_plamo3 : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
+struct llama_model_qubit : public llama_model_base {
+    using llama_model_base::llama_model_base;
+    void load_arch_hparams(llama_model_loader & ml) override;
+    void load_arch_tensors(llama_model_loader & ml) override;
+
+    struct affine {
+        ggml_tensor * w = nullptr;
+        ggml_tensor * b = nullptr;
+    };
+    struct qbnn {
+        affine linear, norm, a, b;
+        ggml_tensor * j;
+        ggml_tensor * proj;
+        ggml_tensor * x_in;
+        ggml_tensor * x_out;
+        ggml_tensor * y_in;
+        ggml_tensor * y_out;
+        ggml_tensor * rot;
+    };
+    std::vector<std::array<qbnn, 2>> blocks;
+    std::vector<ggml_tensor *> attn_j;
+    affine linear, theta, entangle, g;
+    ggml_tensor * phase = nullptr;
+
+    struct graph : public llm_graph_context {
+        graph(const llm_graph_params & params, const llama_model_qubit & qubit);
+        ggml_tensor * apply(const affine & op, ggml_tensor * x);
+        ggml_tensor * build_qbnn(const qbnn & q, ggml_tensor * x, int il);
+    };
+
+    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
+};
+
 struct llama_model_gpt2 : public llama_model_base {
     llama_model_gpt2(const struct llama_model_params & params) : llama_model_base(params) {}
     void load_arch_hparams(llama_model_loader & ml) override;

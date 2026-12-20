@@ -1,3 +1,11 @@
+# qubit.cpp
+
+Qubit AI 用の llama.cpp フォークです。NeuroQuantum と Gemma-QBNN の推論、旧 GGUF の変換、量子化に対応しています。
+
+[Qubit AI のビルド・実行・変換手順](docs/qubit.md)
+
+---
+
 # llama.cpp
 
 ![llama.cpp](https://raw.githubusercontent.com/ggml-org/llama-brand/refs/heads/master/logo/svg/cover/llama-cpp/cover-llama-cpp-dark.svg)

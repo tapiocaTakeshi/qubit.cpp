@@ -145,6 +145,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_plamo2(params);
         case LLM_ARCH_PLAMO3:
             return new llama_model_plamo3(params);
+        case LLM_ARCH_QUBIT:
+            return new llama_model_qubit(params);
         case LLM_ARCH_GPT2:
             return new llama_model_gpt2(params);
         case LLM_ARCH_CODESHELL:
@@ -3414,6 +3416,7 @@ llama_rope_type llama_model_rope_type(const llama_model * model) {
     switch (model->arch) {
         // these models do not use RoPE
         case LLM_ARCH_CLIP:
+        case LLM_ARCH_QUBIT:
         case LLM_ARCH_GPT2:
         case LLM_ARCH_GPTJ:
         case LLM_ARCH_MPT:
