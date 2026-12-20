@@ -23,6 +23,29 @@ The main goal of `llama.cpp` is to enable LLM (and MLLM) inference with minimal 
 
 The `llama.cpp` project is built on top of the [ggml](https://github.com/ggml-org/ggml) library.
 
+## Qubit AI Fox
+
+qubit.cpp では、[Qubit AI](https://github.com/tapiocaTakeshi/Qubit) の NeuroQuantum モデル **Qubit Fox** を
+`neuroquantum` アーキテクチャとして動かせます。Qubit Fox は、QBNN（Quantum-Bit Neural Network）層を FFN に組み込んだ
+日本語のベースモデルです（推論に使うパラメータ約 73M）。
+
+```sh
+cmake -B build && cmake --build build -j --target llama-completion
+
+# Hugging Face から Q8_0（80 MB）を取得して実行
+./build/bin/llama-completion -hf tapiocaTakeshi/qubit_ai_100m:Q8_0 \
+    -p "<bof><s>人工知能とは、" -n 80 \
+    --temp 0.7 --top-k 40 --top-p 0.9 --repeat-penalty 1.2 -no-cnv
+```
+
+- プロンプトは `<bof><s>` で始めます（BOS は自動で付きません）。
+- 事前学習のみのモデルなので、質問に答えるのではなく文章の続きを書きます。
+- GGUF: [tapiocaTakeshi/qubit_ai_100m](https://huggingface.co/tapiocaTakeshi/qubit_ai_100m)（Q8_0 / F32）
+- PyTorch チェックポイントからの変換: `convert_qubit_to_gguf.py`
+- 構成、変換方法、精度の確認結果: [docs/qubit-fox.md](docs/qubit-fox.md)
+
+`neuroquantum` は qubit.cpp にだけ実装しているため、この GGUF は llama.cpp 本家や Ollama、LM Studio では読み込めません。
+
 ## Quick start
 
 A few options to get `llama.cpp` installed on your machine:
