@@ -809,6 +809,7 @@ class MODEL_ARCH(IntEnum):
     INKLING2         = auto()
     INKLING2_LOOP    = auto()
     DOMYN_EDGE       = auto()
+    NEUROQUANTUM     = auto()
 
 
 class VISION_PROJECTOR_TYPE(IntEnum):
@@ -1661,6 +1662,12 @@ class MODEL_TENSOR(IntEnum):
     A_QF_FFN_UP            = auto()
     A_QF_FFN_DOWN          = auto()
     A_QF_FFN_NORM          = auto()
+    QBNN_UP              = auto() # neuroquantum
+    QBNN_UP_J            = auto() # neuroquantum
+    QBNN_UP_NORM         = auto() # neuroquantum
+    QBNN_DOWN            = auto() # neuroquantum
+    QBNN_DOWN_J          = auto() # neuroquantum
+    QBNN_DOWN_NORM       = auto() # neuroquantum
 
 
 MODEL_ARCH_NAMES: dict[MODEL_ARCH, str] = {
@@ -1853,6 +1860,7 @@ MODEL_ARCH_NAMES: dict[MODEL_ARCH, str] = {
     MODEL_ARCH.INKLING2:         "inkling2",
     MODEL_ARCH.INKLING2_LOOP:    "inkling2_loop",
     MODEL_ARCH.DOMYN_EDGE:       "domynedge",
+    MODEL_ARCH.NEUROQUANTUM:     "neuroquantum",
 }
 
 VISION_PROJECTOR_TYPE_NAMES: dict[VISION_PROJECTOR_TYPE, str] = {
@@ -1869,6 +1877,12 @@ VISION_PROJECTOR_TYPE_NAMES: dict[VISION_PROJECTOR_TYPE, str] = {
 }
 
 TENSOR_NAMES: dict[MODEL_TENSOR, str] = {
+    MODEL_TENSOR.QBNN_UP:                   "blk.{bid}.qbnn_up",
+    MODEL_TENSOR.QBNN_UP_J:                 "blk.{bid}.qbnn_up_j",
+    MODEL_TENSOR.QBNN_UP_NORM:              "blk.{bid}.qbnn_up_norm",
+    MODEL_TENSOR.QBNN_DOWN:                 "blk.{bid}.qbnn_down",
+    MODEL_TENSOR.QBNN_DOWN_J:               "blk.{bid}.qbnn_down_j",
+    MODEL_TENSOR.QBNN_DOWN_NORM:            "blk.{bid}.qbnn_down_norm",
     MODEL_TENSOR.TOKEN_EMBD:                "token_embd",
     MODEL_TENSOR.TOKEN_EMBD_NORM:           "token_embd_norm",
     MODEL_TENSOR.TOKEN_EMBD_PROJ:           "token_embd_proj",
@@ -4204,6 +4218,26 @@ MODEL_TENSORS: dict[MODEL_ARCH, list[MODEL_TENSOR]] = {
         MODEL_TENSOR.FFN_DOWN,
         MODEL_TENSOR.FFN_UP,
         MODEL_TENSOR.FFN_POST_NORM,
+    ],
+    MODEL_ARCH.NEUROQUANTUM: [
+        MODEL_TENSOR.TOKEN_EMBD,
+        MODEL_TENSOR.POS_EMBD,
+        MODEL_TENSOR.OUTPUT_NORM,
+        MODEL_TENSOR.OUTPUT,
+        MODEL_TENSOR.ATTN_NORM,
+        MODEL_TENSOR.ATTN_Q,
+        MODEL_TENSOR.ATTN_K,
+        MODEL_TENSOR.ATTN_V,
+        MODEL_TENSOR.ATTN_OUT,
+        MODEL_TENSOR.FFN_NORM,
+        MODEL_TENSOR.FFN_UP,
+        MODEL_TENSOR.FFN_DOWN,
+        MODEL_TENSOR.QBNN_UP,
+        MODEL_TENSOR.QBNN_UP_J,
+        MODEL_TENSOR.QBNN_UP_NORM,
+        MODEL_TENSOR.QBNN_DOWN,
+        MODEL_TENSOR.QBNN_DOWN_J,
+        MODEL_TENSOR.QBNN_DOWN_NORM,
     ],
     MODEL_ARCH.GPT2: [
         MODEL_TENSOR.TOKEN_EMBD,
