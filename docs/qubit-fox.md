@@ -1,6 +1,6 @@
 # Qubit AI Fox を qubit.cpp で動かす
 
-[Qubit AI](https://github.com/tapiocaTakeshi/Qubit) の NeuroQuantum モデル（Qubit Fox、約 119M パラメータ）を
+[Qubit AI](https://github.com/tapiocaTakeshi/Qubit) の NeuroQuantum モデル（Qubit Fox、推論に使うパラメータ約 73M）を
 `neuroquantum` アーキテクチャとして qubit.cpp で推論できます。
 
 ## 構成
@@ -25,6 +25,17 @@ out = GELU(LayerNorm(h~ + Δ))
 λ はチェックポイントに保存されないため、変換時に `--lambda-min/--lambda-max` で与えます。既定値の
 `[0, 0.05]` と `ρ = 0.2` は Fox の phase 3 学習時の設定です。3 次元ブロッホニューロン（J_xy）を
 持つチェックポイントには、まだ対応していません。
+
+## 変換済みの GGUF を使う
+
+[tapiocaTakeshi/qubit_ai_100m](https://huggingface.co/tapiocaTakeshi/qubit_ai_100m) に Q8_0（80 MB）と F32（293 MB）があります。
+
+```bash
+./build/bin/llama-completion -hf tapiocaTakeshi/qubit_ai_100m:Q8_0 \
+    -p "<bof><s>人工知能とは、" -n 80 --temp 0.7 --top-k 40 --top-p 0.9 --repeat-penalty 1.2 -no-cnv
+```
+
+Q8_0 と F32 の差は小さく、467 トークンでパープレキシティ 5.053 → 5.060、1 位予測の一致率は 99.8% でした。
 
 ## 変換と実行
 
