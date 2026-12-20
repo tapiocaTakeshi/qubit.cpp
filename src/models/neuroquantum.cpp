@@ -32,7 +32,7 @@ void llama_model_neuroquantum::load_arch_hparams(llama_model_loader & ml) {
     hparams.set_swa_pattern(0); // all layers use the window
 
     switch (hparams.n_layer()) {
-        case 7: type = LLM_TYPE_109M; break; // Qubit Fox (119M incl. embeddings)
+        case 7: type = LLM_TYPE_70M; break; // Qubit Fox (73M)
         default: type = LLM_TYPE_UNKNOWN;
     }
 }

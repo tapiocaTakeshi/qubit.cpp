@@ -1,6 +1,6 @@
 # Qubit AI Fox を qubit.cpp で動かす
 
-[Qubit AI](https://github.com/tapiocaTakeshi/Qubit) の NeuroQuantum モデル（Qubit Fox、約 119M パラメータ）を
+[Qubit AI](https://github.com/tapiocaTakeshi/Qubit) の NeuroQuantum モデル（Qubit Fox、推論に使うパラメータ約 73M）を
 `neuroquantum` アーキテクチャとして qubit.cpp で推論できます。
 
 ## 構成
