@@ -13,6 +13,7 @@ llama_add_compile_flags()
 # examples
 
 if (EMSCRIPTEN)
+    add_subdirectory(qubit-wasm)
 else()
     add_subdirectory(batched)
     add_subdirectory(debug)

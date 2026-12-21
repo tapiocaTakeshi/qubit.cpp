@@ -81,3 +81,9 @@ curl -s localhost:8080/completion -d '{"prompt":"<bof><s>人工知能とは、",
 CPU 4 コアでも Q8_0 で数百 tok/s 出ます。ブラウザから使うチャット画面は
 [Qubit-ai-web](https://github.com/tapiocaTakeshi/Qubit-ai-web) にあり、`QUBIT_CPP_URL` にこのサーバーの
 URL を設定すると、生成中のトークンを順に表示します。
+
+## ブラウザで動かす（WebAssembly）
+
+サーバーを用意せず、ブラウザの中で Qubit Fox を動かすこともできます。ビルド方法と API は
+[examples/qubit-wasm](../examples/qubit-wasm/README.md) を参照してください。Qubit-ai-web は `QUBIT_CPP_URL` が
+未設定のとき、この方法で Fox を動かします（初回のみモデル約 80 MB をダウンロードし、ブラウザにキャッシュします）。
