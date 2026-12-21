@@ -65,3 +65,19 @@ cmake -B build && cmake --build build -j --target llama-completion
 - ロジットの最大絶対誤差: 0.0042（ロジットの平均絶対値は約 4.0）
 - 全位置の argmax: 100% 一致
 - 貪欲生成（40 トークン、KV キャッシュ使用）: PyTorch と同じ文字列
+
+## Web アプリから使う
+
+`llama-server` でも Qubit Fox を配信できます。`/completion` に `<bof><s>` から始まるプロンプトを送ります。
+
+```bash
+cmake -B build && cmake --build build -j --target llama-server
+./build/bin/llama-server -hf tapiocaTakeshi/qubit_ai_100m:Q8_0 --host 127.0.0.1 --port 8080 -c 1024
+
+curl -s localhost:8080/completion -d '{"prompt":"<bof><s>人工知能とは、","n_predict":60,
+  "temperature":0.7,"top_k":40,"top_p":0.9,"repeat_penalty":1.2,"stop":["</s>","<eof>"]}'
+```
+
+CPU 4 コアでも Q8_0 で数百 tok/s 出ます。ブラウザから使うチャット画面は
+[Qubit-ai-web](https://github.com/tapiocaTakeshi/Qubit-ai-web) にあり、`QUBIT_CPP_URL` にこのサーバーの
+URL を設定すると、生成中のトークンを順に表示します。
